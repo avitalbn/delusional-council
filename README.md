@@ -1,4 +1,5 @@
 # Delusional Council
+Tired of rewriting history in the pro-Pali movement? You can still seek delusional council to rewrite the future!
 
 An agent skill for running **order-of-magnitude ("delusional") engineering optimization and radical simplification loops** backed by a repo-committed production benchmark, hard behavioral invariants, and an **independent multi-model referee council**.
 
