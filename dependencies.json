@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "dependencies": [
+    {
+      "name": "be-delusional",
+      "role": "stage-1-prompt-driver",
+      "source": "https://github.com/DannyMac180/skills",
+      "repo": "DannyMac180/skills",
+      "subpath": "be-delusional",
+      "ref": "main",
+      "policy": "rolling",
+      "license": "MIT",
+      "files": [
+        "SKILL.md",
+        "README.md"
+      ],
+      "ttlSeconds": 86400
+    }
+  ]
+}

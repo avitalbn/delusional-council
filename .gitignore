@@ -1,0 +1,7 @@
+# Runtime dependency cache & machine-local sync state (populated by scripts/sync-dependencies.sh)
+vendor/
+
+# OS & Python artifacts
+.DS_Store
+__pycache__/
+*.pyc
