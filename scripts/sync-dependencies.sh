@@ -54,6 +54,8 @@ find_installed_skill() {
     "${HOME}/.config/skillshare/skills/be-delusional/SKILL.md"
     "${HOME}/.gemini/config/skills/be-delusional/SKILL.md"
     "${HOME}/.gemini/antigravity/global_skills/be-delusional/SKILL.md"
+    "${HOME}/.claude/skills/be-delusional/SKILL.md"
+    "${HOME}/.codex/skills/be-delusional/SKILL.md"
     "${HOME}/.config/opencode/skills/be-delusional/SKILL.md"
     "${HOME}/.omp/agent/skills/be-delusional/SKILL.md"
     "${HOME}/.pi/agent/skills/be-delusional/SKILL.md"

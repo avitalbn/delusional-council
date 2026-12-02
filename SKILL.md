@@ -6,8 +6,8 @@ description: >-
   behavioral invariants, and an independent multi-model referee council
   (lowest-score gating, capped rounds, honest final report). Depends on the
   rolling `be-delusional` skill for Stage-1 target framing and adapts agent
-  spawning across Antigravity, OpenCode, OMP (oh-my-pi), Pi, DSH (DeepSeek
-  Harness), and Hermes Agent. USE ONLY WHEN explicitly requested (e.g.,
+  spawning across Antigravity, Claude Code, Codex, OpenCode, OMP (oh-my-pi),
+  Pi, DSH (DeepSeek Harness), and Hermes Agent. USE ONLY WHEN explicitly requested (e.g.,
   "delusional council", "optimize to the performance floor", "100x this with
   council", "delete half the codebase safely"). NOT FOR small bug fixes,
   subjective/unmeasurable UI tweaks, tight token budgets, or repos without
@@ -126,16 +126,18 @@ harness guide before spawning any workers or council judges:
 | Harness | Detection Signals (tools / env / files) | Adapter Guide |
 | :--- | :--- | :--- |
 | **Antigravity** | `swarm`, `invoke_subagent`, `define_subagent`, `~/.gemini/config/` | [references/harness-antigravity.md](./references/harness-antigravity.md) |
+| **Claude Code** | `Agent` tool (`isolation: "worktree"`), `.claude/agents/`, `claude` CLI | [references/harness-claude-code.md](./references/harness-claude-code.md) |
+| **Codex (OpenAI)** | `spawn_agent` (`multi_agent_v2`), `~/.codex/agents/*.toml`, `codex` CLI | [references/harness-codex.md](./references/harness-codex.md) |
 | **OpenCode** | `task` tool + `.opencode/` or `opencode.json`, `opencode` CLI | [references/harness-opencode.md](./references/harness-opencode.md) |
 | **OMP (oh-my-pi)** | `task` tool with `tasks[]`/`context`/`outputSchema`/`isolated`, `~/.omp/` | [references/harness-omp.md](./references/harness-omp.md) |
 | **Pi (`pi-coding-agent`)** | Minimalist built-in tools (`read`,`bash`,`edit`,`write`), `~/.pi/`, `pi` CLI | [references/harness-pi.md](./references/harness-pi.md) |
 | **DSH (DeepSeek Harness)** | `subagent` / `subagent_fork` (`ctx.subagents`), `dsh` CLI / `$DSH_HOME` | [references/harness-dsh.md](./references/harness-dsh.md) |
 | **Hermes Agent** | `delegate_task`, `execute_code`, `moa` provider, `~/.hermes/`, `hermes` CLI | [references/harness-hermes.md](./references/harness-hermes.md) |
 
-If running in another harness (e.g., Claude Code, Codex, Cursor), follow the
+If running in another harness (e.g., Cursor, Windsurf, Goose, Cline), follow the
 generic protocol in [references/council-protocol.md](./references/council-protocol.md)
-and shell out to installed CLIs (`opencode run`, `pi -p`, `hermes chat`,
-`dsh --profile headless`) for cross-model judge diversity.
+and shell out to installed CLIs (`claude -p`, `codex exec`, `opencode run`,
+`pi -p`, `hermes chat`, `dsh --profile headless`) for cross-model judge diversity.
 
 ---
 

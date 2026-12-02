@@ -31,13 +31,15 @@ Asking a coding agent to *"make this faster"* gets a 10–20% local tweak. Askin
 | Harness | Adapter | Native Spawning & Isolation Optimizations |
 | :--- | :--- | :--- |
 | **Antigravity** | [`references/harness-antigravity.md`](references/harness-antigravity.md) | `swarm(action: "models", all: true)`, `workspace: "share"` for isolated redesigns, blind `swarm(action: "add", model: ...)` judges (no `fork`), `swarm(action: "kill")` between rounds; `define_subagent`/`invoke_subagent` fallback |
+| **Claude Code** | [`references/harness-claude-code.md`](references/harness-claude-code.md) | Native `Agent` tool (`isolation: "worktree"`, `.claude/agents/council-judge.md`), headless `claude -p --tools Read,Bash,Grep,Glob --disallowedTools Edit,Write,NotebookEdit --max-budget-usd` + cross-provider CLI bridging |
+| **Codex (OpenAI)** | [`references/harness-codex.md`](references/harness-codex.md) | OS-enforced `codex exec -s read-only -o <file>`, Multi-Agent V2 (`spawn_agent` + `~/.codex/agents/council-judge.toml`), managed `--worktree` redesigns, `--oss` local judge option + cross-provider CLI bridging |
 | **OpenCode** | [`references/harness-opencode.md`](references/harness-opencode.md) | Read-only `mode: "subagent"` seats via `task` (`opencode.json`), or zero-config parallel `opencode run -m <provider/model> --format json --archived --auto` + `--worktree` |
 | **OMP (`oh-my-pi`)** | [`references/harness-omp.md`](references/harness-omp.md) | Batched `task` (`tasks[]` + shared `context` + per-item operator-approved `model` + `effort: "hi"` + strict `outputSchema`), `isolated: true` git worktrees, custom `council-judge` agent |
 | **Pi (`pi-coding-agent`)** | [`references/harness-pi.md`](references/harness-pi.md) | `pi --list-models` + parallel `pi -p --mode json --model ... --thinking high --tools read,bash,grep,find,ls --no-skills --no-context-files` with ephemeral per-round session dir |
 | **DSH (DeepSeek Harness)** | [`references/harness-dsh.md`](references/harness-dsh.md) | `ctx.subagents` `spawn` (`subagent` tool; strictly prohibits `subagent_fork` for blind judges), `agentOptions.model` / external bridge providers, and `dsh --profile headless --patch ...` |
 | **Hermes Agent** | [`references/harness-hermes.md`](references/harness-hermes.md) | Batched `delegate_task` for research/profiling, `hermes chat --query-file ... --oneshot --quiet -m <model> --reasoning high --toolsets terminal,file --max-turns --run-budget` for cross-model judges, `--worktree`, and `execute_code` aggregation |
 
-Other harnesses (Claude Code, Codex, Cursor, etc.) follow [`references/council-protocol.md`](references/council-protocol.md) and can shell out to any installed CLI above for cross-model judge diversity.
+Other harnesses (Cursor, Windsurf, Goose, Cline, etc.) follow [`references/council-protocol.md`](references/council-protocol.md) and can shell out to any installed CLI above for cross-model judge diversity.
 
 ---
 
@@ -64,6 +66,8 @@ npx skills add https://github.com/DannyMac180/skills --skill be-delusional
 git clone https://github.com/avitalbn/delusional-council.git
 # Copy or symlink into your harness's skills directory:
 # - Antigravity: ~/.gemini/config/skills/delusional-council
+# - Claude Code: ~/.claude/skills/delusional-council
+# - Codex:       ~/.codex/skills/delusional-council
 # - OpenCode:    ~/.config/opencode/skills/delusional-council
 # - OMP:         ~/.omp/agent/skills/delusional-council
 # - Pi:          ~/.pi/agent/skills/delusional-council
@@ -126,6 +130,8 @@ delusional-council/
     ├── council-protocol.md            # Blind judge template, lens lock & nudge rules
     ├── benchmark-discipline.md        # Production build, interleaved A/B & anti-gaming rules
     ├── harness-antigravity.md
+    ├── harness-claude-code.md
+    ├── harness-codex.md
     ├── harness-opencode.md
     ├── harness-omp.md
     ├── harness-pi.md
